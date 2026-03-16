@@ -68,19 +68,19 @@ pub fn read_log<R: MyReader>(input: R, mode: LogLevel, request_ids: Vec<u32>) ->
 
     logs.filter(|log| {
         match (
-            request_ids.is_empty() || request_ids.contains(&log.request_id),
+            request_ids.is_empty() || request_ids.contains(&log.request_id()),
             &mode,
         ) {
             (true, LogLevel::ReadModeAll) => true,
             (true, LogLevel::ReadModeErrors) => {
                 matches!(
-                    &log.kind,
+                    log.log_kind(),
                     LogKind::System(SystemLogKind::Error(_)) | LogKind::App(AppLogKind::Error(_))
                 )
             }
             (true, LogLevel::ReadModeExchanges) => {
                 matches!(
-                    &log.kind,
+                    log.log_kind(),
                     LogKind::App(AppLogKind::Journal(
                         AppLogJournalKind::BuyAsset(_)
                             | AppLogJournalKind::SellAsset(_)

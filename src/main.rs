@@ -15,6 +15,7 @@
 //  -- по изменению счёта (купить/продать)
 
 use analysis::parse;
+use std::fs::File;
 
 // Модель данных:
 // - Пользователь (userid, имя)
@@ -50,25 +51,48 @@ use analysis::parse;
 //  -- Error
 //   --- нет сети
 //   --- отказано в доступе
-fn main() -> anyhow::Result<()> {
+fn main() {
     println!("Placeholder для экспериментов с cli");
 
+    if let Err(e) = parse_demo() {
+        eprintln!("parse demo error: {}", e);
+    }
+
+    let args = std::env::args().collect::<Vec<_>>();
+    match args.get(1) {
+        Some(filename) => match open_file(filename) {
+            Ok(f) => {
+                parse_file(f);
+            }
+            Err(e) => {
+                eprintln!("open file error: {}", e);
+            }
+        },
+        None => {
+            eprintln!("usage: {} <file>", args[0]);
+        }
+    }
+}
+
+fn parse_demo() -> anyhow::Result<()> {
     let parsing_demo =
         r#"[UserBackets{"user_id":"Bob","backets":[Backet{"asset_id":"milk","count":3,},],},]"#;
     let announcements: (_, parse::Announcements) = parse::just_parse(parsing_demo)?;
     println!("demo-parsed: {:?}", announcements);
+    Ok(())
+}
 
-    let args = std::env::args().collect::<Vec<_>>();
-    let filename = args.get(1).ok_or(anyhow::anyhow!("no arguments"))?;
+fn open_file(filename: &str) -> anyhow::Result<File> {
     println!(
         "Trying opening file '{}' from directory '{}'",
         filename,
         std::env::current_dir()?.to_string_lossy()
     );
-    let file = std::fs::File::open(filename)?;
+    Ok(File::open(filename)?)
+}
 
+fn parse_file(file: File) {
     let logs = analysis::read_log(file, analysis::LogLevel::ReadModeAll, vec![]);
     println!("got logs:");
     logs.iter().for_each(|parsed| println!("  {:?}", parsed));
-    Ok(())
 }

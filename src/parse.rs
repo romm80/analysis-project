@@ -845,8 +845,18 @@ impl Parsable for Status {
 #[derive(Debug, Clone, PartialEq)]
 pub struct AssetDsc {
     // `dsc` aka `description`
-    pub id: String,
-    pub dsc: String,
+    id: String,
+    dsc: String,
+}
+
+impl AssetDsc {
+    pub fn asset_id(&self) -> &str {
+        &self.id
+    }
+
+    pub fn asset_dsc(&self) -> &str {
+        &self.dsc
+    }
 }
 
 impl Parsable for AssetDsc {
@@ -877,8 +887,18 @@ impl Parsable for AssetDsc {
 /// Сведение о предмете в некотором количестве
 #[derive(Debug, Clone, PartialEq)]
 pub struct Backet {
-    pub asset_id: String,
-    pub count: u32,
+    asset_id: String,
+    count: u32,
+}
+
+impl Backet {
+    pub fn asset_id(&self) -> &str {
+        &self.asset_id
+    }
+
+    pub fn asset_count(&self) -> u32 {
+        self.count
+    }
 }
 
 impl Parsable for Backet {
@@ -908,8 +928,18 @@ impl Parsable for Backet {
 /// Фиатные деньги конкретного пользователя
 #[derive(Debug, Clone, PartialEq)]
 pub struct UserCash {
-    pub user_id: String,
-    pub count: u32,
+    user_id: String,
+    count: u32,
+}
+
+impl UserCash {
+    pub fn user_id(&self) -> &str {
+        &self.user_id
+    }
+
+    pub fn count(&self) -> u32 {
+        self.count
+    }
 }
 
 impl Parsable for UserCash {
@@ -942,8 +972,18 @@ impl Parsable for UserCash {
 /// [Backet] конкретного пользователя
 #[derive(Debug, Clone, PartialEq)]
 pub struct UserBacket {
-    pub user_id: String,
-    pub backet: Backet,
+    user_id: String,
+    backet: Backet,
+}
+
+impl UserBacket {
+    pub fn user_id(&self) -> &str {
+        &self.user_id
+    }
+
+    pub fn backet(&self) -> &Backet {
+        &self.backet
+    }
 }
 
 impl Parsable for UserBacket {
@@ -976,8 +1016,18 @@ impl Parsable for UserBacket {
 /// [Бакеты](Backet) конкретного пользователя
 #[derive(Debug, Clone, PartialEq)]
 pub struct UserBackets {
-    pub user_id: String,
-    pub backets: Vec<Backet>,
+    user_id: String,
+    backets: Vec<Backet>,
+}
+
+impl UserBackets {
+    pub fn user_id(&self) -> &str {
+        &self.user_id
+    }
+
+    pub fn backets(&self) -> &[Backet] {
+        &self.backets
+    }
 }
 
 impl Parsable for UserBackets {
@@ -1480,8 +1530,18 @@ impl Parsable for LogKind {
 /// Строка логов, [лог](AppLogKind) с `request_id`
 #[derive(Debug, Clone, PartialEq)]
 pub struct LogLine {
-    pub kind: LogKind,
-    pub request_id: u32,
+    kind: LogKind,
+    request_id: u32,
+}
+
+impl LogLine {
+    pub fn log_kind(&self) -> &LogKind {
+        &self.kind
+    }
+
+    pub fn request_id(&self) -> u32 {
+        self.request_id
+    }
 }
 
 impl Parsable for LogLine {
